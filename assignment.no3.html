@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My E-Commerce Portal</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        background: #f8f9fa;
+        color: #333;
+    }
+    header {
+        background: linear-gradient(90deg, #007bff, #6610f2);
+        color: white;
+        padding: 15px 0;
+        text-align: center;
+        font-size: 26px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+    nav {
+        background-color: #343a40;
+        display: flex;
+        justify-content: center;
+    }
+    nav a {
+        color: white;
+        padding: 14px 25px;
+        text-decoration: none;
+        font-weight: 500;
+    }
+    nav a:hover {
+        background-color: #ffc107;
+        color: black;
+        border-radius: 5px;
+    }
+    section {
+        padding: 20px;
+        display: none;
+    }
+    section.active {
+        display: block;
+    }
+    .container {
+        max-width: 500px;
+        margin: 20px auto;
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+    }
+    button {
+        background: linear-gradient(90deg, #28a745, #20c997);
+        color: white;
+        font-weight: bold;
+        border: none;
+    }
+    button:hover {
+        background: #218838;
+    }
+    ul {
+        list-style: none;
+        padding: 0;
+    }
+    li {
+        background: #e9ecef;
+        padding: 10px;
+        margin: 5px 0;
+        border-radius: 5px;
+    }
+</style>
+</head>
+<body>
+
+<header>🛒 My E-Commerce Portal</header>
+
+<nav>
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('products')">Product Items</a>
+    <a href="#" onclick="showSection('register')">Register/Login</a>
+    <a href="#" onclick="showSection('orders')">Orders</a>
+    <a href="#" onclick="showSection('wishlist')">Wishlist</a>
+    <a href="#" onclick="showSection('reviews')">Comments & Reviews</a>
+    <a href="#" onclick="showSection('care')">Customer Care</a>
+    <a href="#" onclick="showSection('about')">About Us</a>
+</nav>
+
+<section id="home" class="active">
+    <h2>Welcome to Our Store!</h2>
+    <p>Discover amazing products and enjoy a smooth shopping experience.</p>
+</section>
+
+<section id="products">
+    <h2>Product Items</h2>
+    <ul>
+        <li>🧢 Stylish Cap - ₹499</li>
+        <li>👟 Sports Shoes - ₹1999</li>
+        <li>⌚ Smart Watch - ₹2999</li>
+        <li>🎧 Bluetooth Headphones - ₹1499</li>
+    </ul>
+</section>
+
+<section id="register">
+    <div class="container">
+        <h2>User Registration</h2>
+        <input type="text" id="username" placeholder="Enter Username">
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="password" id="password" placeholder="Enter Password">
+        <button onclick="register()">Register</button>
+
+        <h2>Login</h2>
+        <input type="email" id="loginEmail" placeholder="Enter Email">
+        <input type="password" id="loginPass" placeholder="Enter Password">
+        <button onclick="login()">Login</button>
+    </div>
+</section>
+
+<section id="orders">
+    <h2>Your Orders</h2>
+    <ul>
+        <li>Order #101 - Smart Watch - Delivered ✅</li>
+        <li>Order #102 - Shoes - In Transit 🚚</li>
+    </ul>
+</section>
+
+<section id="wishlist">
+    <h2>Wishlist</h2>
+    <ul>
+        <li>Bluetooth Speaker 🔊</li>
+        <li>Gaming Mouse 🎮</li>
+    </ul>
+</section>
+
+<section id="reviews">
+    <h2>Comments & Reviews</h2>
+    <ul>
+        <li>⭐ "Great quality and fast delivery!"</li>
+        <li>⭐⭐⭐⭐ "Excellent service and support!"</li>
+    </ul>
+</section>
+
+<section id="care">
+    <h2>Customer Care</h2>
+    <p>📞 Contact: +91 98765 43210</p>
+    <p>📧 Email: support@myecom.com</p>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p>We are an innovative online shopping platform offering quality products at the best prices. ❤️</p>
+</section>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function register() {
+    let user = document.getElementById('username').value;
+    let email = document.getElementById('email').value;
+    let pass = document.getElementById('password').value;
+    if (user === "" || email === "" || pass === "") {
+        alert("Please fill all fields!");
+    } else if (!email.includes("@")) {
+        alert("Enter a valid email address!");
+    } else if (pass.length < 6) {
+        alert("Password must be at least 6 characters!");
+    } else {
+        alert("Registration successful! 🎉");
+    }
+}
+
+function login() {
+    let email = document.getElementById('loginEmail').value;
+    let pass = document.getElementById('loginPass').value;
+    if (email === "" || pass === "") {
+        alert("Please fill all login fields!");
+    } else if (!email.includes("@")) {
+        alert("Invalid Email!");
+    } else {
+        alert("Login successful! ✅");
+    }
+}
+</script>
+
+</body>
+</html>
+
